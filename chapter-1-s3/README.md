@@ -7,7 +7,7 @@ Creates a private S3 bucket (a place to store files in AWS) and uploads one text
 | `aws_s3_bucket.demo` | A bucket named `terraform-prac-<random suffix>`. AWS blocks public access and encrypts new buckets by default. |
 | `aws_s3_object.hello` | A small file, `hello.txt`, inside that bucket |
 
-The code is in [main.tf](main.tf). The file refers to the bucket (`aws_s3_bucket.demo.id`), so Terraform knows to create the bucket first.
+The main code is in [main.tf](main.tf). See [why there are several files](#-why-are-there-several-tf-files). The code refers to the bucket (`aws_s3_bucket.demo.id`), so Terraform knows to create the bucket first.
 
 ## 🚀 Make it work
 
@@ -77,6 +77,20 @@ These three names look alike, but only `.terraform/` is safe to delete:
 | `.terraform/` | Downloaded plugins | No, it is too big | Yes, then run `terraform init` |
 | `.terraform.lock.hcl` | The exact plugin version | Yes, so everyone gets the same version | Better not, you may get a different version |
 | `terraform.tfstate` | Memory of what exists in AWS | No, it can contain sensitive values | **No**, not while the resources exist |
+
+## 🗂️ Why are there several `.tf` files?
+
+Only to keep the code tidy. Terraform reads all `.tf` files in the folder as if they were one file.
+
+| File | What is in it |
+|---|---|
+| `main.tf` | The resources, the things you create. Start reading here. |
+| `versions.tf` | Which versions of Terraform and the AWS provider you need |
+| `providers.tf` | Settings for the AWS provider, such as the region |
+| `variables.tf` | Settings you can change, only in this chapter |
+| `outputs.tf` | Values printed after `apply` |
+
+The file names are a habit, not a rule. You can move a block to another file in the same folder, and `terraform plan` shows no changes.
 
 ### ❓ What happens if I run `apply` again?
 

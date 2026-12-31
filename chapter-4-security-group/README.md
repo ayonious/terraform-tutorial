@@ -11,7 +11,7 @@ Creates an EC2 instance with a small web page, and a security group, which is a 
 | `aws_vpc_security_group_egress_rule.all` | A rule: the EC2 instance may connect to anything |
 | `aws_instance.web` | A small `t3.micro` EC2 instance that shows one web page |
 
-The code is in [main.tf](main.tf).
+The main code is in [main.tf](main.tf). See [why there are several files](../chapter-1-s3/README.md#-why-are-there-several-tf-files) in chapter 1.
 
 ## 🚀 Make it work
 

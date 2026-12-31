@@ -10,7 +10,7 @@ Creates an EC2 instance, makes an AMI of it, and starts a second EC2 instance fr
 | `aws_ami_from_instance.demo` | Our own AMI, made from that EC2 instance |
 | `aws_instance.copy` | A second EC2 instance, started from our AMI |
 
-The code is in [main.tf](main.tf). New to the word AMI? See [what is an AMI](../chapter-2-ec2-ami/README.md#-what-is-an-ami) in chapter 2.
+The main code is in [main.tf](main.tf). See [why there are several files](../chapter-1-s3/README.md#-why-are-there-several-tf-files) in chapter 1. New to the word AMI? See [what is an AMI](../chapter-2-ec2-ami/README.md#-what-is-an-ami) in chapter 2.
 
 ## 🚀 Make it work
 

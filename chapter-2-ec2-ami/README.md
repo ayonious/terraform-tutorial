@@ -8,7 +8,7 @@ Creates one EC2 instance, which is a server you rent from AWS. The server is emp
 |---|---|
 | `aws_instance.demo` | A small `t3.micro` server with Amazon Linux |
 
-The code is in [main.tf](main.tf).
+The main code is in [main.tf](main.tf). See [why there are several files](../chapter-1-s3/README.md#-why-are-there-several-tf-files) in chapter 1.
 
 ## 🚀 Make it work
 

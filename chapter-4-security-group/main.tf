@@ -1,18 +1,3 @@
-terraform {                   # settings for Terraform itself
-  required_version = ">= 1.5" # oldest Terraform version that may run this code
-
-  required_providers {          # plugins this code needs
-    aws = {                     # "aws" is the local name of the plugin
-      source  = "hashicorp/aws" # where to download it: registry.terraform.io/hashicorp/aws
-      version = "~> 6.0"        # any 6.x version, but not 7.0
-    }
-  }
-}
-
-provider "aws" {        # settings for the AWS plugin
-  region = "eu-north-1" # work in Stockholm, the AMI ID below only exists there
-}
-
 resource "aws_security_group" "web" {       # a firewall for EC2 instances, it blocks everything until we add rules
   name        = "terraform-prac-web"        # the name shown in the AWS console
   description = "Allow web traffic on HTTP" # explains the security group to people, cannot be changed later
@@ -48,8 +33,4 @@ resource "aws_instance" "web" {                        # the EC2 instance
   tags = {                      # labels on the EC2 instance
     Name = "terraform-prac-web" # the name shown in the AWS console
   }
-}
-
-output "url" {                                    # a value printed after apply
-  value = "http://${aws_instance.web.public_ip}/" # the address of the web page
 }
