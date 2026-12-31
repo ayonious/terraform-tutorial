@@ -16,7 +16,9 @@ Each chapter adds something new to the one before, but stays small enough to gra
 |---|---|---|---|
 | [0. Setup](chapter-0-setup/README.md) | Nothing | Installing the tools and signing in to AWS | Free |
 | [1. S3](chapter-1-s3/README.md) | A private bucket with one text file | The basic commands, running `apply` again, and the files Terraform creates | Practically nothing |
-| [2. Web server](chapter-2-web-server/README.md) | A web server behind a load balancer | Connecting several resources, firewalls, and looking up things that already exist in AWS | **Billed while it is running** |
+| [2. EC2](chapter-2-ec2-ami/README.md) | One empty server | `terraform plan`, and what an AMI is | **Billed while it is running** |
+| [3. Your own AMI](chapter-3-custom-ami/README.md) | A server, an image of it, and a second server from that image | Making your own AMI, how it differs from a snapshot, and how `resource` works | **Billed while it is running** |
+| [4. Security groups](chapter-4-security-group/README.md) | A server with a web page, behind a firewall | What a security group is, and how its rules work | **Billed while it is running** |
 
 ## 🧭 How to use it
 
@@ -31,4 +33,4 @@ Each chapter adds something new to the one before, but stays small enough to gra
 3. Go through the chapters in order. Read the chapter's README, then its `main.tf`, where nearly every line has a comment.
 4. Run `terraform destroy` at the end of each chapter, so you don't keep paying for it.
 
-Chapters 1 and 2 are separate projects, each in its own folder. You can create and delete one without touching the other.
+Chapters 1 to 4 are separate projects, each in its own folder. You can create and delete one without touching the others.

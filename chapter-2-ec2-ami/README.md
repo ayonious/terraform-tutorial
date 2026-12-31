@@ -22,16 +22,21 @@ terraform plan                # preview, should end with "1 to add, 0 to change,
 terraform apply               # create the server, type yes to confirm
 ```
 
-Check that it worked:
+Check that it worked: open the AWS console, go to EC2, and pick the region Stockholm (`eu-north-1`). The server should have the state `Running`.
 
-```sh
-# ask AWS for the state of the server
-aws ec2 describe-instances --region eu-north-1 \
-  --instance-ids "$(terraform output -raw instance_id)" \
-  --query 'Reservations[].Instances[].State.Name' --output text
-```
+## 👆 How to create the same in the AWS console
 
-The last command should print `running`. You can also see the server in the AWS console, under EC2, in the region Stockholm (`eu-north-1`).
+1. Open [EC2](https://console.aws.amazon.com/ec2/) and pick the region Stockholm (`eu-north-1`).
+2. Choose **Launch instance**.
+3. Choose these options and keep the defaults for the rest:
+   - **Name**: `terraform-prac-demo`
+   - **Image (AMI)**: Amazon Linux 2023
+   - **Instance type**: `t3.micro`
+   - **Key pair**: proceed without a key pair
+   - **Firewall**: select existing security group, then `default`
+4. Choose **Launch instance**.
+
+**This server also costs money**, and `terraform destroy` does not delete it. Select it under **Instances**, then choose **Instance state** and **Terminate (delete) instance**.
 
 ## 🔮 What does `terraform plan` do?
 
@@ -57,7 +62,7 @@ These do not change anything in AWS:
 
 It is the system image a server starts from, here Amazon Linux. Each image has an ID, such as `ami-0a925b514f77b3e1e`.
 
-The ID is different in every region, and AWS often publishes newer images. In this chapter we simply write one ID in the code. In [chapter 3](../chapter-3-data/README.md), Terraform finds the latest one for us.
+The ID is different in every region, and AWS often publishes newer images. In this chapter we simply write one ID in the code. In [chapter 3](../chapter-3-custom-ami/README.md), we make our own image.
 
 ## 🧹 Clean up
 
@@ -65,4 +70,4 @@ The ID is different in every region, and AWS often publishes newer images. In th
 terraform destroy   # delete the server and its disk, type yes to confirm
 ```
 
-Next: [Chapter 3, data](../chapter-3-data/README.md)
+Next: [Chapter 3, your own AMI](../chapter-3-custom-ami/README.md)

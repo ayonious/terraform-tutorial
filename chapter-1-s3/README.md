@@ -32,6 +32,16 @@ aws s3 cp "s3://$(terraform output -raw bucket_name)/hello.txt" -
 
 The last command should print `Hello from Terraform!`.
 
+## 👆 How to create the same in the AWS console
+
+1. Open [S3](https://console.aws.amazon.com/s3/) and pick the region Stockholm (`eu-north-1`).
+2. Choose **Create bucket**.
+3. For **Bucket name**, enter `terraform-prac-` and some random numbers. Keep the defaults for the rest.
+4. Choose **Create bucket**.
+5. Open the bucket, choose **Upload**, and add a file named `hello.txt`.
+
+`terraform destroy` does not delete this bucket. Select it in the list, then choose **Empty** and **Delete**.
+
 ## 🧠 What is `terraform.tfstate`?
 
 It is Terraform's memory. The first `terraform apply` creates it, and Terraform keeps it up to date.
@@ -106,4 +116,4 @@ terraform destroy   # delete the bucket and file, type yes to confirm
 
 If you added your own files to the bucket, remove them first. See [what exactly it deletes](#-what-exactly-does-terraform-destroy-delete).
 
-Next: [Chapter 2, web server](../chapter-2-web-server/README.md)
+Next: [Chapter 2, EC2](../chapter-2-ec2-ami/README.md)
