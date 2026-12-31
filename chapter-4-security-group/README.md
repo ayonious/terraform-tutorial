@@ -93,3 +93,5 @@ terraform destroy   # delete the EC2 instance and the security group, type yes t
 ```
 
 This can take a few minutes. Terraform deletes the EC2 instance first, because AWS does not delete a security group that is still in use.
+
+Next: [Chapter 5, IAM](../chapter-5-iam/README.md)

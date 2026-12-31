@@ -11,7 +11,12 @@ Rules for writing this tutorial. The reader is new to Terraform and AWS, wants t
 
 ## Chapters
 
-- Each chapter is its own Terraform project in a folder named `chapter-<number>-<topic>`, with `main.tf`, `README.md` and `.terraform.lock.hcl`.
+- Each chapter is its own Terraform project in a folder named `chapter-<number>-<topic>`, with `README.md`, `.terraform.lock.hcl` and these files:
+  - `main.tf`: the resources
+  - `versions.tf`: the `terraform` block
+  - `providers.tf`: the `provider` block
+  - `variables.tf`: the variables, only if there are any
+  - `outputs.tf`: the outputs
 - A chapter adds something new to the one before, but stays small enough to learn in one go.
 - A chapter must work without the other chapters running. Only chapter 0 (setup) is required.
 - For a new chapter, also add a row to the table in the main `README.md`, and a "Next" link at the end of the previous chapter.
