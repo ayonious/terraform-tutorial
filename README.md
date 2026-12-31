@@ -17,8 +17,8 @@ Each chapter adds something new to the one before, but stays small enough to gra
 | [0. Setup](chapter-0-setup/README.md) | Nothing | Installing the tools and signing in to AWS | Free |
 | [1. S3](chapter-1-s3/README.md) | A private bucket with one text file | The basic commands, running `apply` again, and the files Terraform creates | Practically nothing |
 | [2. EC2](chapter-2-ec2-ami/README.md) | One empty server | `terraform plan`, and what an AMI is | **Billed while it is running** |
-| [3. Your own AMI](chapter-3-custom-ami/README.md) | A server, an image of it, and a second server from that image | Making your own AMI, how it differs from a snapshot, and how `resource` works | **Billed while it is running** |
-| [4. Security groups](chapter-4-security-group/README.md) | A server with a web page, behind a firewall | What a security group is, and how its rules work | **Billed while it is running** |
+| [3. Your own AMI](chapter-3-custom-ami/README.md) | An EC2 instance, an AMI of it, and a second EC2 instance from that AMI | Making your own AMI, how it differs from a snapshot, and how `resource` works | **Billed while it is running** |
+| [4. Security groups](chapter-4-security-group/README.md) | An EC2 instance with a web page, behind a security group | What a security group is, and how its rules work | **Billed while it is running** |
 
 ## 🧭 How to use it
 

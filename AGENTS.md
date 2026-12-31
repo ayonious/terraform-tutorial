@@ -48,12 +48,13 @@ Use this order. Start each `##` headline and the title with one emoji, and use t
 2. A bold warning if it costs money while it is running.
 3. A table of the resources: `Resource | What it is`.
 4. `## 🚀 Make it work`: every command from `cd` to `terraform apply`, then how to check that it worked.
-5. One section for each new idea in the chapter, such as `## 🧠 What is ...?`.
-6. `## ❓ FAQ`, if there are questions: each one is a `###` headline. Give the answer in the first sentence, then the theory in a few lines, then one or two examples.
-7. `## 🧹 Clean up`: `terraform destroy`, and anything that can make it fail.
-8. `Next:` with a link to the next chapter.
+5. `## 👆 How to create the same in the AWS console`: the clicks as a few short numbered steps, with the options to change as a bullet list. Then one or two sentences on how to delete it by hand, because `terraform destroy` does not know about it.
+6. One section for each new idea in the chapter, such as `## 🧠 What is ...?`.
+7. `## ❓ FAQ`, if there are questions: each one is a `###` headline. Give the answer in the first sentence, then the theory in a few lines, then one or two examples.
+8. `## 🧹 Clean up`: `terraform destroy`, and anything that can make it fail.
+9. `Next:` with a link to the next chapter.
 
-Chapter 0 only installs tools, so it does not need the resource table, "Make it work" or "Clean up".
+Chapter 0 only installs tools, so it does not need the resource table, "Make it work", the AWS console section or "Clean up".
 
 ## Before you finish
 
